@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>NeonBio Creator</title>
+
+<style>
+body {
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#0a0014,#1a0033);
+  color:white;
+}
+
+header {
+  text-align:center;
+  padding:30px;
+}
+
+.container {
+  max-width:600px;
+  margin:auto;
+  padding:20px;
+}
+
+.card {
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 20px #7a00ff;
+  text-align:center;
+}
+
+input,textarea {
+  width:100%;
+  margin:6px 0;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  text-align:center;
+}
+
+button {
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  background:#8000ff;
+  border:none;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+button:hover {
+  background:#a64dff;
+}
+
+.profile { display:none; }
+
+.link {
+  display:block;
+  margin-top:10px;
+  padding:10px;
+  background:rgba(255,255,255,0.08);
+  border-radius:10px;
+  color:#d6b3ff;
+  text-decoration:none;
+}
+
+/* ADS BOX */
+.ad-box {
+  margin:20px 0;
+  padding:20px;
+  border:1px dashed #444;
+  border-radius:10px;
+  text-align:center;
+  color:#aaa;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 NeonBio</h1>
+  <p>Crea e condividi la tua bio gamer</p>
+</header>
+
+<div class="container">
+
+<!-- ADS TOP -->
+<div class="ad-box">
+  📢 Spazio pubblicitario (Google AdSense qui)
+</div>
+
+<!-- CREAZIONE -->
+<div id="setup" class="card">
+  <h2>Crea la tua bio</h2>
+
+  <input id="name" placeholder="Nome">
+  <textarea id="bio" placeholder="Bio"></textarea>
+  <input id="link" placeholder="Link (Instagram / YouTube)">
+
+  <button onclick="create()">Crea bio</button>
+</div>
+
+<!-- PROFILO -->
+<div id="profile" class="card profile">
+
+  <h2 id="n"></h2>
+  <p id="b"></p>
+
+  <a id="l" class="link" target="_blank"></a>
+
+  <input id="share" readonly>
+  <button onclick="copy()">📋 Copia link</button>
+
+</div>
+
+<!-- ADS BOTTOM -->
+<div class="ad-box">
+  📢 Spazio pubblicitario (Google AdSense qui)
+</div>
+
+</div>
+
+<script>
+function create() {
+  let name = document.getElementById("name").value;
+  let bio = document.getElementById("bio").value;
+  let link = document.getElementById("link").value;
+
+  let id = btoa(name + Date.now()).replace(/=/g,"");
+
+  let data = {name,bio,link,id};
+
+  localStorage.setItem("bio_"+id, JSON.stringify(data));
+
+  window.location.href = "?u=" + id;
+}
+
+function load() {
+  let params = new URLSearchParams(window.location.search);
+  let id = params.get("u");
+
+  if(!id) return;
+
+  let data = JSON.parse(localStorage.getItem("bio_"+id));
+  if(!data) return;
+
+  document.getElementById("setup").style.display="none";
+  document.getElementById("profile").style.display="block";
+
+  document.getElementById("n").innerText=data.name;
+  document.getElementById("b").innerText=data.bio;
+
+  document.getElementById("l").innerText="🔗 Link";
+  document.getElementById("l").href=data.link;
+
+  document.getElementById("share").value=window.location.href;
+}
+
+function copy() {
+  let c=document.getElementById("share");
+  c.select();
+  document.execCommand("copy");
+  alert("Link copiato!");
+}
+
+load();
+</script>
+
+</body>
+</html>
